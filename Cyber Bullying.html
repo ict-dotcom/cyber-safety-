@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Safety Challenge</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(90deg, #1e3a8a, #7c3aed);
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* CARD STYLE */
+.card {
+    background: #1e293b;
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* BUTTONS */
+button {
+    padding: 10px 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* SCORE DISPLAY */
+#scoreBox {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* FEEDBACK */
+.correct { color: lightgreen; }
+.wrong { color: red; }
+</style>
+</head>
+
+<body>
+
+<header>🔐 Cyber Safety Challenge</header>
+
+<div id="scoreBox">Score: 0</div>
+
+<div class="card">
+<h2>🧠 Scenario 1</h2>
+<p>Someone sends you a mean message online.</p>
+
+<button onclick="checkAnswer(true)">Ignore & Report</button>
+<button onclick="checkAnswer(false)">Reply angrily</button>
+
+<p id="feedback1"></p>
+</div>
+
+<div class="card">
+<h2>🧠 Scenario 2</h2>
+<p>A stranger asks for your password.</p>
+
+<button onclick="checkAnswer(true)">Do not share</button>
+<button onclick="checkAnswer(false)">Share password</button>
+
+<p id="feedback2"></p>
+</div>
+
+<div class="card">
+<h2>🧠 Scenario 3</h2>
+<p>You receive a suspicious link.</p>
+
+<button onclick="checkAnswer(true)">Ignore it</button>
+<button onclick="checkAnswer(false)">Click it</button>
+
+<p id="feedback3"></p>
+</div>
+
+<div class="card">
+<h2>🏆 Final Result</h2>
+<p id="finalMessage"></p>
+<button onclick="showResult()">Show My Score</button>
+</div>
+
+<script>
+let score = 0;
+let questionCount = 0;
+
+function checkAnswer(correct) {
+    questionCount++;
+
+    if (correct) {
+        score++;
+        alert("✅ Correct!");
+    } else {
+        alert("❌ Not Safe!");
+    }
+
+    document.getElementById("scoreBox").innerHTML = "Score: " + score;
+}
+
+function showResult() {
+    let message = "";
+
+    if (score === 3) {
+        message = "🏆 Excellent! You are a Cyber Safety Champion!";
+    } else if (score === 2) {
+        message = "👍 Good job! Keep practicing safe behavior.";
+    } else {
+        message = "⚠️ You need to be more careful online.";
+    }
+
+    document.getElementById("finalMessage").innerHTML = message;
+}
+</script>
+
+</body>
+</html>
